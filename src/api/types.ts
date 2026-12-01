@@ -252,7 +252,11 @@ export interface EvalReport {
     stopped_early?: string;
     category_filter?: string | null;
     models?: { reasoning: string; fast: string } | null;
-    by_category?: Record<string, { n: number; routing_accuracy?: number; escalation_recall?: number | null; retrieval_doc_hit_at_k?: number; chaos_pass_rate?: number; judge_avg_score?: number }>;
+    by_category?: Record<string, Record<string, number | null>>;
+    kpis?: Record<string, { value: number; target: number | null; met: boolean | null }>;
+    ragas?: { enabled: boolean; evaluator_model: string | null; embeddings: string | null };
+    langfuse?: { dataset?: string; run_name?: string; experiment_id?: string; url?: string | null; session?: string | null };
+    ragas_samples?: Record<string, number>;
   };
   targets: Record<string, number>;
   results: Json[];
