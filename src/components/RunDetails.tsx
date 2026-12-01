@@ -9,6 +9,17 @@ export function RouteBadge({ route }: { route: string | null | undefined }) {
   return <Badge tone={routeTone(route)}>{routeLabel(route)}</Badge>;
 }
 
+/** One line of agent text with **bold** markers rendered (no HTML injection). */
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
+        part.startsWith("**") && part.endsWith("**") ? <strong key={j} className="text-fg">{part.slice(2, -2)}</strong> : <span key={j}>{part}</span>,
+      )}
+    </>
+  );
+}
+
 /** Renders the agent's plain-text replies: keeps line breaks, supports **bold**. No HTML injection. */
 export function RichText({ text, className }: { text: string; className?: string }) {
   return (
@@ -165,7 +176,7 @@ export function RunDetails({ out, showReply = true }: { out: RunOutcome; showRep
             <li key={i} className="flex gap-3">
               <span className="w-6 shrink-0 text-right tabular-nums text-faint">{i + 1}.</span>
               <span>
-                <span className="font-medium">{t.node}</span> <span className="text-muted">— {t.summary}</span>
+                <span className="font-medium">{t.node}</span> <span className="text-muted">— <Inline text={t.summary} /></span>
               </span>
             </li>
           ))}

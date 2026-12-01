@@ -49,7 +49,7 @@ export default function EvalsPage() {
     <>
       <PageHeader
         title="Evaluation"
-        description="Scores the agent's proposed route (before any human decision) against the provided labels, plus retrieval, grounding, chaos-ticket and LLM-judge metrics. Evals run from the backend CLI on the free-tier provider."
+        description="Scores the agent's proposed route (before any human decision) against the provided labels, plus retrieval, grounding, chaos-ticket and LLM-judge metrics. Evals run from the backend CLI on cheap OpenAI models (gpt-5.4-mini / gpt-5.4-nano)."
       />
       <Card className="mb-6">
         <p className="text-sm text-muted">Run a new evaluation from the ResolveIQ folder (all categories; add --category "Soft Serve" for one), then refresh this page:</p>
